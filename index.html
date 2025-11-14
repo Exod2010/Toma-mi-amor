@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Para Mi Reina</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* --- ESCENA INICIAL --- */
+    #introScene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url('https://i.imgur.com/SsGKQIw.jpeg') center/cover no-repeat;
+        z-index: 5;
+    }
+
+    .chest {
+        width: 220px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    .chest:hover {
+        transform: scale(1.05);
+    }
+
+    /* --- ESCENA OSCURA --- */
+    #darkScene {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: #000;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 10;
+    }
+
+    .crown {
+        display: none;
+        width: 200px;
+        filter: drop-shadow(0 0 15px gold);
+        cursor: pointer;
+        animation: pulse 2s infinite;
+        z-index: 20;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.12); }
+        100% { transform: scale(1); }
+    }
+
+    .falling {
+        position: absolute;
+        top: -10px;
+        font-size: 24px;
+        animation: fall 4s linear forwards;
+        color: #fff;
+    }
+
+    @keyframes fall {
+        to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    #words {
+        position: absolute;
+        top: 15%;
+        font-size: 28px;
+        color: #ff66cc;
+        animation: spin 5s infinite linear;
+        text-shadow: 0 0 10px #ff0099;
+    }
+
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<!-- ESCENA INICIAL -->
+<div id="introScene">
+    <img src="https://i.imgur.com/WbH7eNQ.png" class="chest" onclick="openChest()">
+</div>
+
+<!-- ESCENA OSCURA -->
+<div id="darkScene">
+    <div id="words"></div>
+    <img src="https://i.imgur.com/6qQx6f3.png" class="crown" id="crown" onclick="showLoveMessage()">
+</div>
+
+<script>
+function openChest() {
+    document.getElementById("introScene").style.display = "none";
+    document.getElementById("darkScene").style.display = "flex";
+
+    setTimeout(() => {
+        document.getElementById("crown").style.display = "block";
+        startStars();
+        startWords();
+    }, 700);
+}
+
+function startStars() {
+    setInterval(() => {
+        const elem = document.createElement('div');
+        elem.classList.add('falling');
+
+        const items = ["✨", "💖", "💘", "💞", "⭐"];
+        elem.innerHTML = items[Math.floor(Math.random() * items.length)];
+
+        elem.style.left = Math.random() * window.innerWidth + 'px';
+
+        document.body.appendChild(elem);
+
+        setTimeout(() => elem.remove(), 4000);
+    }, 150);
+}
+
+function startWords() {
+    const phrases = [
+        "Te amo infinitamente",
+        "Te extraño eternamente",
+        "Sinceramente te adoro",
+        "Eres mi reina",
+        "Mi vida entera eres tú",
+        "MUAAAAAAAAA 💋"
+    ];
+
+    let index = 0;
+    const wordDiv = document.getElementById("words");
+
+    setInterval(() => {
+        wordDiv.innerHTML = phrases[index];
+        index = (index + 1) % phrases.length;
+    }, 2500);
+}
+
+function showLoveMessage() {
+    alert("Te doy esta corona porque eres mi reina, mi vida y mi todo. Te amo más de lo que puedo decir, te necesito conmigo siempre, y esto es para recordarte lo importante que eres para mí. ❤️👑");
+}
+</script>
+
+</body>
+</html>
